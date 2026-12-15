@@ -24,6 +24,14 @@ SONU AI is a dropshipping research and operations assistant. The initial release
 
 See docs/agent-team.yaml.
 
+## Video-derived 50+ sales automation workflow
+
+The visual extraction of `1000137509.mp4` and the SONU AI adaptation are documented in `docs/video-01-sales-agent-workflow.md`. It records the visible Lead Generation, Outreach, Sales Calling, CRM Operations, Databases & Storage, Knowledge Layer, External Data & Intelligence, and Analytics & Reporting sections. The video title says 50+ agents, but individual agent names are not all legible.
+
+## Video-derived 40-agent company architecture
+
+The visual extraction of `1000137510.mp4` is documented in `docs/video-03-40-agent-zero-human-company.md`. It records the visible AI CEO / Brain, AI CMO, AI COO, AI CRO and AI CFO departments. The title says 40 agents, but the individual names are not legible enough to claim a verbatim list.
+
 ## Video-derived 48-agent venture-studio architecture
 
 The visual extraction of `1000137511.mp4` and the SONU AI adaptation are documented in `docs/video-02-zero-human-venture-studio.md`. The proposed six-module / 48-role implementation map is in `docs/venture-studio-agent-map.yaml`. The source video visibly labels six modules with eight agents each, but does not make every individual agent name legible; proposed role names are explicitly marked as SONU AI adaptations, not verbatim source labels.
