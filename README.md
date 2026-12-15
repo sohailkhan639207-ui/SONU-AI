@@ -69,3 +69,11 @@ A working FastAPI + LangGraph backend foundation is now under `backend/`. It inc
 4. Copy `.env.example` to `.env` and add secrets only locally.
 5. Run `uvicorn app.main:app --host 127.0.0.1 --port 8000`.
 
+
+## Real-source-only backend v0.2
+
+The backend now has read-only adapters for the Shopify Admin GraphQL API and Meta Marketing API Insights. These return live provider data only when real credentials and permissions are configured. Missing credentials produce an unavailable response; no sample/demo business data is substituted. User-entered research is stored as unverified. See `docs/global-dropshipping-backend-v0.2.md`.
+
+- Shopify: `GET /api/v1/integrations/shopify/products` (requires an existing store and read_products scope)
+- Meta: `GET /api/v1/integrations/meta/insights` (requires an authorized ad account and ads_read)
+- Live publishing, campaign creation/spend, supplier orders, refunds, and payments remain disabled.
