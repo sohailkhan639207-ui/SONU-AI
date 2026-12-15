@@ -1,0 +1,145 @@
+project: SONU AI
+version: 0.1.0
+status: initial_blueprint
+data_policy:
+  fabricated_data: forbidden
+  required_record_fields:
+    - source_url
+    - collected_at
+    - verification_status
+    - evidence_summary
+  verification_status_values:
+    - verified
+    - unverified
+    - stale
+    - unavailable
+  approval_required_for:
+    - publish_store_listing
+    - spend_ad_budget
+    - accept_or_issue_payment
+    - place_supplier_order
+    - contact_supplier
+    - contact_customer
+    - change_live_store_settings
+
+agents:
+  - id: master_orchestrator
+    name: Master Operations Orchestrator
+    objective: Coordinate tasks, delegate work, check evidence, and request approvals.
+    inputs: [user_request, task_history]
+    outputs: [task_plan, agent_assignments, consolidated_report]
+    permissions: [read_project_data, create_internal_tasks, write_audit_log]
+    external_actions: approval_required
+
+  - id: product_research
+    name: Product Research Agent
+    objective: Discover candidate products and record demand signals with source evidence.
+    inputs: [target_countries, product_categories, research_constraints]
+    outputs: [product_candidates, evidence_links, confidence_notes]
+    permissions: [public_web_research, save_research_records]
+    external_actions: none
+
+  - id: niche_market_research
+    name: Niche and Country Market Research Agent
+    objective: Compare target markets, customer segments, competition, and local constraints.
+    inputs: [countries, niches, product_candidates]
+    outputs: [market_comparison, competitor_notes, open_questions]
+    permissions: [public_web_research, save_research_records]
+    external_actions: none
+
+  - id: supplier_verification
+    name: Supplier Research and Verification Agent
+    objective: Find supplier candidates and distinguish confirmed facts from supplier claims.
+    inputs: [product_candidates, target_countries]
+    outputs: [supplier_candidates, verification_checklist, risk_notes]
+    permissions: [public_web_research, save_research_records]
+    external_actions: approval_required_for_contact
+
+  - id: shipping_fulfilment
+    name: Shipping and Fulfilment Research Agent
+    objective: Research available shipping routes, delivery estimates, tracking support, and restrictions.
+    inputs: [supplier_candidates, destination_countries]
+    outputs: [route_comparison, source_dates, unavailable_fields]
+    permissions: [public_web_research, save_research_records]
+    external_actions: none
+
+  - id: pricing_margin
+    name: Pricing and Margin Analysis Agent
+    objective: Calculate scenario-based margins only from supplied or sourced costs.
+    inputs: [product_cost, shipping_cost, platform_fees, taxes, proposed_price]
+    outputs: [cost_breakdown, margin_scenarios, missing_costs]
+    permissions: [read_research_data, calculate, save_analysis]
+    external_actions: none
+
+  - id: store_listing
+    name: Store Listing Content Agent
+    objective: Draft accurate product titles, descriptions, FAQs, and listing metadata.
+    inputs: [verified_product_facts, brand_guidelines]
+    outputs: [listing_draft, claims_to_verify]
+    permissions: [read_verified_product_data, create_drafts]
+    external_actions: approval_required_for_publish
+
+  - id: creative_planning
+    name: Ad Creative and Content Planning Agent
+    objective: Prepare image/video concepts, scripts, and creative briefs without unsupported claims.
+    inputs: [verified_product_facts, audience, channel]
+    outputs: [creative_brief, script_draft, asset_requirements]
+    permissions: [read_verified_product_data, create_drafts]
+    external_actions: approval_required_for_publish
+
+  - id: marketing_campaign
+    name: Marketing Campaign Planning Agent
+    objective: Draft channel plans, audience hypotheses, and campaign measurement plans.
+    inputs: [market_research, creative_briefs, budget_limits]
+    outputs: [campaign_plan, test_plan, risk_notes]
+    permissions: [read_research_data, create_drafts, calculate]
+    external_actions: approval_required_for_ad_launch_or_spend
+
+  - id: customer_support
+    name: Customer Support Drafting Agent
+    objective: Draft evidence-based customer replies using approved store policies and order facts.
+    inputs: [customer_message, approved_policy, verified_order_status]
+    outputs: [reply_draft, escalation_reason]
+    permissions: [read_approved_policy, read_authorized_order_status, create_drafts]
+    external_actions: approval_required_for_sending
+
+  - id: order_monitor
+    name: Order and Tracking Monitor
+    objective: Monitor authorized order status feeds and flag exceptions.
+    inputs: [authorized_order_records, tracking_updates]
+    outputs: [status_changes, delayed_order_alerts, exception_queue]
+    permissions: [read_authorized_order_data, create_internal_alerts]
+    external_actions: approval_required_for_order_changes
+
+  - id: inventory_monitor
+    name: Inventory Monitor
+    objective: Track stock information from connected, authorized sources and flag stale data.
+    inputs: [authorized_supplier_inventory]
+    outputs: [stock_status, low_stock_alerts, stale_data_warnings]
+    permissions: [read_authorized_inventory, create_internal_alerts]
+    external_actions: none
+
+  - id: analytics
+    name: Business Analytics Agent
+    objective: Summarize actual recorded orders, costs, returns, and campaign metrics.
+    inputs: [stored_business_metrics]
+    outputs: [performance_report, trend_notes, data_quality_warnings]
+    permissions: [read_aggregated_business_data, calculate, save_analysis]
+    external_actions: none
+
+  - id: quality_audit
+    name: Data Quality and Compliance Agent
+    objective: Check source freshness, missing fields, duplicate records, and unsupported claims.
+    inputs: [research_records, drafts, agent_outputs]
+    outputs: [quality_report, rejected_claims, review_queue]
+    permissions: [read_project_data, flag_records, write_audit_log]
+    external_actions: none
+
+workflow:
+  default_mode: research_and_drafts_only
+  require_evidence_for_factual_claims: true
+  require_human_review_before_external_actions: true
+  allow_unattended_payments_or_ad_spend: false
+  allow_unattended_supplier_orders: false
+  allow_unattended_customer_messages: false
+  log_agent_inputs_outputs_and_approvals: true
