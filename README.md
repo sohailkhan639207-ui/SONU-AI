@@ -56,3 +56,16 @@ The visual extraction of `1000137511.mp4` and the SONU AI adaptation are documen
 Python backend and LangGraph orchestration will be added under backend/. The dashboard will be added under dashboard/.
 
 Do not use real customer data or connect payment/ad-spend credentials during development.
+
+## Backend implementation v0.1
+
+A working FastAPI + LangGraph backend foundation is now under `backend/`. It includes health/status endpoints, an evidence-backed research registry, an approval queue, audit events, and a research-to-draft workflow. Shopify and Meta are readiness placeholders only; live external actions are disabled. See `docs/global-dropshipping-backend-v0.1.md` for setup instructions and API routes.
+
+### Start the backend
+
+1. Enter `backend/`.
+2. Create and activate a Python virtual environment.
+3. Install `requirements.txt`.
+4. Copy `.env.example` to `.env` and add secrets only locally.
+5. Run `uvicorn app.main:app --host 127.0.0.1 --port 8000`.
+
