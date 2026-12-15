@@ -24,6 +24,10 @@ SONU AI is a dropshipping research and operations assistant. The initial release
 
 See docs/agent-team.yaml.
 
+## Video-derived 48-agent venture-studio architecture
+
+The visual extraction of `1000137511.mp4` and the SONU AI adaptation are documented in `docs/video-02-zero-human-venture-studio.md`. The proposed six-module / 48-role implementation map is in `docs/venture-studio-agent-map.yaml`. The source video visibly labels six modules with eight agents each, but does not make every individual agent name legible; proposed role names are explicitly marked as SONU AI adaptations, not verbatim source labels.
+
 ## Planned modules
 
 - Product and niche research
