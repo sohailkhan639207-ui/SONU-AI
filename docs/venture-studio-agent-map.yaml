@@ -1,0 +1,140 @@
+project: SONU AI
+architecture_name: Zero-Human Venture Studio adaptation
+version: 0.2.0
+source:
+  file: 1000137511.mp4
+  duration_seconds: 98.09
+  extraction: sampled_visual_frames
+  audio_transcribed: false
+  source_claim: "HOW 48 AI AGENTS BUILD 100K BUSINESSES A YEAR"
+  source_claim_verified: false
+  note: "The source visibly shows six modules with eight agents each. Individual agent names are not all legible; role names below are SONU AI implementation roles, not claimed verbatim source labels."
+agent_count: 48
+module_count: 6
+default_mode: research_drafts_and_approval_gated_operations
+modules:
+  - id: idea_hunter
+    source_label: "Idea Hunter"
+    source_agent_count: 8
+    source_visible_labels: ["Scans Reddit", "Finds problems", "Rising?", "Test page", "Test ad", "Pre-orders?"]
+    objective: "Find evidence-backed product, niche, and customer-demand opportunities before committing build or ad spend."
+    agents:
+      - {id: product_discovery, role: "Product Discovery Agent"}
+      - {id: niche_research, role: "Niche Research Agent"}
+      - {id: customer_problem_research, role: "Customer Problem Research Agent"}
+      - {id: trend_signal_monitor, role: "Trend Signal Monitor"}
+      - {id: competitor_research, role: "Competitor Research Agent"}
+      - {id: demand_test_planner, role: "Demand Test Planner"}
+      - {id: test_page_drafter, role: "Test Page Drafting Agent"}
+      - {id: prelaunch_evidence_auditor, role: "Pre-launch Evidence Auditor"}
+    outputs: ["product_candidates", "market_evidence", "competitor_summary", "test_page_draft", "demand_test_plan"]
+    external_actions: "No publishing or paid tests without account-holder approval."
+  - id: launch_factory
+    source_label: "Launch Factory"
+    source_agent_count: 8
+    source_visible_labels: ["Brand & logo", "Builds it", "Site live", "Store", "Checkout", "Launch video"]
+    objective: "Prepare and validate the assets and configuration needed to launch a dropshipping storefront."
+    agents:
+      - {id: brand_identity, role: "Brand Identity Agent"}
+      - {id: logo_asset_planner, role: "Logo and Asset Planner"}
+      - {id: storefront_builder, role: "Storefront Build Agent"}
+      - {id: product_listing, role: "Product Listing Agent"}
+      - {id: checkout_readiness, role: "Checkout Readiness Agent"}
+      - {id: domain_setup, role: "Domain Setup Agent"}
+      - {id: launch_content, role: "Launch Video and Content Agent"}
+      - {id: launch_quality_gate, role: "Launch Quality Gate"}
+    outputs: ["brand_kit_draft", "storefront_plan", "listing_drafts", "checkout_checklist", "launch_content_drafts"]
+    external_actions: "Require approval before publishing listings, connecting live payments, or changing live store settings."
+  - id: kill_switch
+    source_label: "Kill Switch"
+    source_agent_count: 8
+    source_visible_labels: ["What it made", "What it cost", "Profit", "Keep or kill?", "More budget"]
+    objective: "Evaluate actual business performance and recommend continue, pause, or stop decisions."
+    agents:
+      - {id: revenue_reconciler, role: "Revenue Reconciliation Agent"}
+      - {id: cost_reconciler, role: "Cost Reconciliation Agent"}
+      - {id: profit_analyzer, role: "Profit and Unit Economics Agent"}
+      - {id: ad_performance_auditor, role: "Ad Performance Auditor"}
+      - {id: product_performance, role: "Product Performance Agent"}
+      - {id: supplier_reliability, role: "Supplier Reliability Agent"}
+      - {id: continue_pause_recommender, role: "Continue/Pause Recommendation Agent"}
+      - {id: budget_change_reviewer, role: "Budget Change Review Agent"}
+    outputs: ["verified_performance_report", "unit_economics", "continue_pause_stop_recommendation"]
+    external_actions: "Never change budgets, pause campaigns, or shut down live operations without explicit approval."
+  - id: growth_engine
+    source_label: "Growth Engine"
+    source_agent_count: 8
+    source_visible_labels: ["Module heading visible; partial description refers to ads/posts that bring customers"]
+    objective: "Plan measurable customer acquisition and create channel-specific marketing drafts."
+    agents:
+      - {id: growth_strategy, role: "Growth Strategy Agent"}
+      - {id: meta_campaign_planner, role: "Meta Campaign Planner"}
+      - {id: search_ads_planner, role: "Search Ads Planner"}
+      - {id: social_content, role: "Social Content Agent"}
+      - {id: creative_brief, role: "Creative Brief Agent"}
+      - {id: seo_content, role: "SEO Content Agent"}
+      - {id: experiment_planner, role: "Marketing Experiment Planner"}
+      - {id: attribution_analyst, role: "Marketing Attribution Analyst"}
+    outputs: ["channel_plan", "ad_drafts", "content_calendar", "experiment_plan", "attributed_results"]
+    external_actions: "Require approval before publishing content, launching campaigns, or spending ad budget."
+  - id: customer_desk
+    source_label: "Customer Desk"
+    source_agent_count: 8
+    source_visible_labels: ["Every ticket", "Brand voice", "Refunds", "Angry? Flags it", "What's next", "Reviews"]
+    objective: "Organize customer service and prepare accurate, brand-consistent responses."
+    agents:
+      - {id: ticket_intake, role: "Customer Ticket Intake Agent"}
+      - {id: ticket_classifier, role: "Ticket Classification Agent"}
+      - {id: brand_voice, role: "Brand Voice Agent"}
+      - {id: response_drafter, role: "Customer Response Drafting Agent"}
+      - {id: refund_case, role: "Refund Case Organizer"}
+      - {id: sentiment_escalation, role: "Angry Customer and Escalation Flag Agent"}
+      - {id: next_step_planner, role: "Customer Next-Step Planner"}
+      - {id: review_analyst, role: "Review Analysis Agent"}
+    outputs: ["ticket_queue", "reply_drafts", "refund_case_summary", "escalations", "review_insights"]
+    external_actions: "Require approval before sending customer messages or issuing refunds."
+  - id: back_office
+    source_label: "Back Office"
+    source_agent_count: 8
+    source_visible_labels: ["Company setup", "Banking", "Books", "Domains", "Contracts", "Taxes prep"]
+    objective: "Organize cross-brand administration and prepare records for human review."
+    agents:
+      - {id: entity_setup_checklist, role: "Company Setup Checklist Agent"}
+      - {id: banking_reconciliation_prep, role: "Banking Reconciliation Preparation Agent"}
+      - {id: bookkeeping, role: "Bookkeeping Preparation Agent"}
+      - {id: expense_categorization, role: "Expense Categorization Agent"}
+      - {id: domain_registry, role: "Domain Registry Agent"}
+      - {id: contract_registry, role: "Contract and Document Registry Agent"}
+      - {id: tax_document_prep, role: "Tax Document Preparation Agent"}
+      - {id: backoffice_reporting, role: "Back Office Reporting Agent"}
+    outputs: ["admin_checklists", "bookkeeping_drafts", "document_register", "tax_document_pack", "business_summary"]
+    external_actions: "No autonomous banking, payment, contract signing, legal filing, or tax submission."
+shared_services:
+  - master_orchestrator
+  - evidence_and_source_registry
+  - persistent_database
+  - knowledge_base
+  - approval_queue
+  - audit_log
+  - analytics_dashboard
+  - integration_health_monitor
+data_policy:
+  fabricated_data: forbidden
+  verification_status_values: [verified, unverified, stale, unavailable]
+  required_evidence_fields: [source_url_or_name, captured_at, last_verified_at, market, evidence_summary, confidence, verification_status]
+  append_only_history: true
+  never_claim_unavailable_integrations_are_connected: true
+approval_required_for:
+  - publish_store_listing
+  - publish_marketing_content
+  - launch_or_change_ad_campaign
+  - spend_or_increase_ad_budget
+  - contact_supplier
+  - contact_customer
+  - issue_refund_or_payment
+  - place_supplier_order
+  - change_live_store_settings
+  - banking_or_tax_submission
+secrets:
+  commit_real_credentials: false
+  use_backend_environment_or_secret_manager: true
